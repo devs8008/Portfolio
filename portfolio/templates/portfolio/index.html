@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dev Saini – Backend Developer</title>
+<link rel="stylesheet" href="{% static 'portfolio/style.css' %}">
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#home">dev_saini<span>_</span></a>
+<ul><li><a class="on" href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<main class="wrap">
+<div class="hero" id="home">
+<div>
+<div class="kicker">BACKEND DEVELOPER</div>
+<h1>Dev Saini</h1>
+<p class="stack-line">Python · Django · MySQL</p>
+<p class="lead">I build backend systems for real teams. Clean code, clear structure, no fluff.</p>
+<a class="btn" href="#projects">View My Work →</a>
+</div>
+<div class="term" aria-hidden="true">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>powershell — dev_saini</b></div>
+<div class="body">
+<div class="c"># dev_saini/backend</div>
+<div><span class="cmd">PS C:\dev_saini&gt; python manage.py runserver</span></div>
+<div>Watching for file changes...</div>
+<div>Starting development server at</div>
+<div class="url">http://127.0.0.1:8000/</div>
+<div>Quit the server with CTRL-BREAK.</div>
+<div class="c" style="margin-top:14px"># exam software · dashboards · audits</div>
+<div><span class="cmd">PS C:\dev_saini&gt;</span> <span class="cur"></span></div>
+</div></div>
+</div>
+</main>
+
+<section><div class="wrap">
+<div class="label">TECH STACK</div>
+<div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Git</span></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<div class="label">FEATURED PROJECTS</div>
+<div class="cards">
+{% for p in projects %}<div class="card"><h3>{{ p.title }}</h3><p>{{ p.description }}</p><div class="sm">{% for t in p.tech_list %}<span>{{ t }}</span>{% endfor %}</div>{% if p.url %}<a class="v" href="{{ p.url }}" target="_blank" rel="noopener">View →</a>{% endif %}</div>
+{% empty %}<p>No projects yet. Add some in the admin.</p>{% endfor %}
+</div></div></section>
+
+<section id="about"><div class="wrap">
+<div class="label">ABOUT</div>
+<div class="about">
+<div>
+<h3>Junior Software Developer, AssessInfra Technology</h3>
+<p class="m">Feb 2026 – present</p>
+<ul><li>Building exam software for the MHT-CET with Python, Django and MySQL.</li><li>Built an internal dashboard for the team.</li><li>Worked on infrastructure audits for exam centres.</li></ul>
+</div>
+<div>
+<h3>B.Tech in Computer Science, JECRC University</h3>
+<p class="m">2022 – 2026 · CGPA 7.5</p>
+<ul><li>Top 50 finalist, Smart India Hackathon 2024.</li><li>Internships at AssessInfra Technology and Plasmid.</li></ul>
+</div>
+</div></div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+<h2>Have a project in mind?</h2>
+<p>I’m open to backend roles, freelance work and interesting problems.</p>
+<div class="links"><a class="btn solid" href="mailto:{{ contact.email }}">Get in Touch →</a><a class="btn" href="{{ contact.github }}">GitHub</a><a class="btn" href="{{ contact.linkedin }}">LinkedIn</a></div>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#home">dev_saini<span>_</span></a>
+<div><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<span>© 2026 Dev Saini</span></div></footer>
+</body>
+</html>
