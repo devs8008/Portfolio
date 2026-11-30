@@ -7,9 +7,9 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-me")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = os.environ.get(
     "DJANGO_ALLOWED_HOSTS",
-    "localhost,127.0.0.1,portfolio-sc8m.onrender.com",
+    "localhost,127.0.0.1,portfolio-sc8m.onrender.com,dev-portfolio.in,www.dev-portfolio.in",
 ).split(",")
-CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_ORIGINS", "").split(",") if o]
+CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_ORIGINS", "https://portfolio-sc8m.onrender.com,https://dev-portfolio.in,https://www.dev-portfolio.in").split(",") if o]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
