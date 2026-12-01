@@ -4,9 +4,8 @@ from .models import Project
 
 # Change these to your real links.
 CONTACT = {
-    "email": "your-email@example.com",
-    "github": "https://github.com/your-username",
-    "linkedin": "https://www.linkedin.com/in/your-username",
+    "github": "https://github.com/devs8008",
+    "linkedin": "https://www.linkedin.com/in/dev-saini-8107ba252/",
 }
 
 

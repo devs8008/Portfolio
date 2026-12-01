@@ -20,17 +20,21 @@
 <p class="lead">I build backend systems for real teams. Clean code, clear structure, no fluff.</p>
 <a class="btn" href="#projects">View My Work →</a>
 </div>
-<div class="term" aria-hidden="true">
+<div class="term" id="terminal">
 <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>powershell — dev_saini</b></div>
-<div class="body">
+<div class="body" id="term-body">
 <div class="c"># dev_saini/backend</div>
 <div><span class="cmd">PS C:\dev_saini&gt; python manage.py runserver</span></div>
 <div>Watching for file changes...</div>
 <div>Starting development server at</div>
 <div class="url">http://127.0.0.1:8000/</div>
 <div>Quit the server with CTRL-BREAK.</div>
-<div class="c" style="margin-top:14px"># exam software · dashboards · audits</div>
-<div><span class="cmd">PS C:\dev_saini&gt;</span> <span class="cur"></span></div>
+<div class="c" style="margin-top:14px"># try: print("hello")</div>
+<div id="term-history"></div>
+<form class="prompt-line" id="term-form" autocomplete="off">
+<label class="cmd" for="term-input">PS C:\dev_saini&gt;</label>
+<input id="term-input" class="term-input" type="text" placeholder='print("hello")' aria-label="Python print statement input" spellcheck="false" autocapitalize="off">
+</form>
 </div></div>
 </div>
 </main>
@@ -65,11 +69,159 @@
 <section id="contact" class="cta"><div class="wrap">
 <h2>Have a project in mind?</h2>
 <p>I’m open to backend roles, freelance work and interesting problems.</p>
-<div class="links"><a class="btn solid" href="mailto:{{ contact.email }}">Get in Touch →</a><a class="btn" href="{{ contact.github }}">GitHub</a><a class="btn" href="{{ contact.linkedin }}">LinkedIn</a></div>
+<div class="links"><a class="btn solid" href="{{ contact.linkedin }}" target="_blank" rel="noopener">Connect on LinkedIn →</a><a class="btn" href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a></div>
 </div></section>
 
 <footer><div class="wrap"><a class="logo" href="#home">dev_saini<span>_</span></a>
 <div><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 <span>© 2026 Dev Saini</span></div></footer>
+
+<script>
+(function () {
+    const term = document.getElementById("terminal");
+    const body = document.getElementById("term-body");
+    const historyEl = document.getElementById("term-history");
+    const form = document.getElementById("term-form");
+    const input = document.getElementById("term-input");
+    if (!term || !body || !historyEl || !form || !input) return;
+
+    const cmdHistory = [];
+    let historyIdx = -1;
+
+    function parsePrint(raw) {
+        const match = raw.match(/^print\s*\(([\s\S]*)\)$/);
+        if (!match) {
+            return { ok: false, error: 'Only basic Python print("...") statements are supported (or "clear").' };
+        }
+        const inner = match[1];
+        let i = 0;
+        const args = [];
+        const skipWs = () => {
+            while (i < inner.length && /\s/.test(inner[i])) i++;
+        };
+
+        skipWs();
+        if (i === inner.length) {
+            return { ok: true, output: "" };
+        }
+
+        while (i < inner.length) {
+            skipWs();
+            if (i >= inner.length) break;
+
+            const ch = inner[i];
+            if (ch === '"' || ch === "'") {
+                const quote = ch;
+                i++;
+                let str = "";
+                let closed = false;
+                while (i < inner.length) {
+                    const c = inner[i++];
+                    if (c === "\\") {
+                        if (i >= inner.length) {
+                            return { ok: false, error: "SyntaxError: unterminated string literal" };
+                        }
+                        const esc = inner[i++];
+                        if (esc === "n") str += "\n";
+                        else if (esc === "t") str += "\t";
+                        else str += esc;
+                    } else if (c === quote) {
+                        closed = true;
+                        break;
+                    } else {
+                        str += c;
+                    }
+                }
+                if (!closed) {
+                    return { ok: false, error: "SyntaxError: unterminated string literal" };
+                }
+                args.push(str);
+            } else {
+                const start = i;
+                while (i < inner.length && inner[i] !== ",") i++;
+                const token = inner.slice(start, i).trim();
+                if (!token) {
+                    return { ok: false, error: "SyntaxError: invalid syntax" };
+                }
+                if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(token) || token === "True" || token === "False" || token === "None") {
+                    args.push(token);
+                } else if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(token)) {
+                    return { ok: false, error: `NameError: name '${token}' is not defined` };
+                } else {
+                    return { ok: false, error: 'SyntaxError: try print("hello")' };
+                }
+            }
+
+            skipWs();
+            if (i < inner.length) {
+                if (inner[i] === ",") {
+                    i++;
+                } else {
+                    return { ok: false, error: "SyntaxError: invalid syntax" };
+                }
+            }
+        }
+
+        return { ok: true, output: args.join(" ") };
+    }
+
+    function appendLine(text, className) {
+        const div = document.createElement("div");
+        if (className) div.className = className;
+        div.textContent = text === "" ? "\u00a0" : text;
+        historyEl.appendChild(div);
+    }
+
+    term.addEventListener("click", function () {
+        if (!window.getSelection().toString()) {
+            input.focus();
+        }
+    });
+
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowUp") {
+            if (!cmdHistory.length) return;
+            e.preventDefault();
+            historyIdx = historyIdx <= 0 ? 0 : historyIdx - 1;
+            input.value = cmdHistory[historyIdx];
+        } else if (e.key === "ArrowDown") {
+            if (!cmdHistory.length) return;
+            e.preventDefault();
+            if (historyIdx >= cmdHistory.length - 1) {
+                historyIdx = cmdHistory.length;
+                input.value = "";
+            } else {
+                historyIdx++;
+                input.value = cmdHistory[historyIdx];
+            }
+        }
+    });
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const raw = input.value;
+        const trimmed = raw.trim();
+        input.value = "";
+        if (!trimmed) return;
+
+        cmdHistory.push(raw);
+        historyIdx = cmdHistory.length;
+
+        if (trimmed === "clear" || trimmed === "cls") {
+            historyEl.textContent = "";
+            return;
+        }
+
+        appendLine("PS C:\\dev_saini> " + raw, "cmd");
+        const result = parsePrint(trimmed);
+        if (result.ok) {
+            appendLine(result.output, "term-out");
+        } else {
+            appendLine(result.error, "term-err");
+        }
+        body.scrollTop = body.scrollHeight;
+    });
+})();
+</script>
 </body>
 </html>
