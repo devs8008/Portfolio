@@ -48,6 +48,7 @@ class PortfolioTests(TestCase):
         self.assertIn("https://online-exam-platform-production-099be624.up.railway.app/", html)
         self.assertIn("Showcase Website", html)
         self.assertIn("Online-Exam-Platform", html)
+        self.assertIn("https://www.googletagmanager.com/gtm.js?id=GTM-T9RJKSQP", html)
         self.assertIn('id="term-form"', html)
         self.assertIn('id="term-input"', html)
 
