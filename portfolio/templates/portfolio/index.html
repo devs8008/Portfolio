@@ -18,7 +18,7 @@
 <h1>Dev Saini</h1>
 <p class="stack-line">Python · Django · MySQL</p>
 <p class="lead">I build backend systems for real teams. Clean code, clear structure, no fluff.</p>
-<a class="btn" href="#projects">View My Work →</a>
+<div class="links"><a class="btn" href="#projects">View My Work →</a>{% if has_resume %}<a class="btn" href="{% url 'resume_download' %}" download>Download Resume ↓</a>{% endif %}</div>
 </div>
 <div class="term" id="terminal">
 <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>powershell — dev_saini</b></div>
@@ -41,7 +41,7 @@
 
 <section><div class="wrap">
 <div class="label">TECH STACK</div>
-<div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Git</span></div>
+<div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">DRF / REST APIs</span><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">Render</span><span class="chip">Railway</span><span class="chip">Deployment</span></div>
 </div></section>
 
 <section id="projects"><div class="wrap">
@@ -67,9 +67,14 @@
 </div></div></section>
 
 <section id="contact" class="cta"><div class="wrap">
-<h2>Have a project in mind?</h2>
-<p>I’m open to backend roles, freelance work and interesting problems.</p>
-<div class="links"><a class="btn solid" href="{{ contact.linkedin }}" target="_blank" rel="noopener">Connect on LinkedIn →</a><a class="btn" href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a></div>
+<h2>Let's work together</h2>
+<p>I'm looking for Django backend roles and taking on freelance projects: business websites, dashboards and backend systems.</p>
+<div class="cta-actions">
+{% if has_resume %}<span>Hiring? <a class="cta-link" href="{% url 'resume_download' %}" download>Download resume</a></span><span class="sep" aria-hidden="true">·</span>{% endif %}<span>Have a project? <a class="cta-link" href="mailto:{{ contact.email }}">Email me</a></span>
+</div>
+<div class="cta-meta">
+<a href="mailto:{{ contact.email }}">{{ contact.email }}</a><span class="sep" aria-hidden="true">·</span><a href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><span class="sep" aria-hidden="true">·</span><a href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a>
+</div>
 </div></section>
 
 <footer><div class="wrap"><a class="logo" href="#home">dev_saini<span>_</span></a>

@@ -52,7 +52,13 @@ section{border-top:1px solid var(--line);padding:72px 0}
 .about p,.about li{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;opacity:.85}
 .about ul{margin:0 0 28px;padding-left:20px}
 .cta h2{font-size:clamp(30px,5vw,40px);margin:0 0 14px}
-.cta p{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);font-size:19px;max-width:30em;margin:0 0 30px}
+.cta p{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);font-size:19px;max-width:34em;margin:0 0 26px}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;font-size:16px}
+.cta-link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.cta-link:hover{opacity:.85}
+.cta-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--muted);font-size:15px}
+.cta-meta a:hover{color:var(--accent)}
+.sep{color:var(--muted)}
 .links{display:flex;gap:14px;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}

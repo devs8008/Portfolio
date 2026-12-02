@@ -1,3 +1,4 @@
+from django.core.validators import FileExtensionValidator
 from django.db import models
 
 
@@ -18,3 +19,20 @@ class Project(models.Model):
     @property
     def tech_list(self):
         return [t.strip() for t in self.tech.split(",") if t.strip()]
+
+
+class Resume(models.Model):
+    title = models.CharField(max_length=120, default="Dev Saini Resume")
+    pdf = models.FileField(
+        upload_to="resumes/",
+        validators=[FileExtensionValidator(allowed_extensions=["pdf"])],
+        help_text="Upload a PDF file. The latest active resume is served on the portfolio.",
+    )
+    is_active = models.BooleanField(default=True)
+    uploaded_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-uploaded_at", "-id"]
+
+    def __str__(self):
+        return self.title
