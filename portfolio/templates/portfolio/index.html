@@ -1,4 +1,5 @@
 {% extends "portfolio/base.html" %}
+{% load static %}
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-heading">
@@ -62,10 +63,18 @@
       {% for project in projects %}
       <article class="project-card" data-reveal>
         <div class="project-media">
-          {% if project.screenshot %}
+          {% if project.has_uploaded_screenshot %}
           <figure class="project-figure">
             <img
               src="{% url 'project_screenshot' project.slug %}"
+              alt="{{ project.title }} screenshot"
+              loading="lazy"
+            >
+          </figure>
+          {% elif project.static_screenshot %}
+          <figure class="project-figure">
+            <img
+              src="{% static project.static_screenshot %}"
               alt="{{ project.title }} screenshot"
               loading="lazy"
             >

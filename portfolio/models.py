@@ -19,6 +19,11 @@ class Project(models.Model):
         blank=True,
         help_text="Project screenshot (optional, uploaded in admin).",
     )
+    static_screenshot = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Static image path fallback used when no admin screenshot is uploaded.",
+    )
     order = models.PositiveIntegerField(default=0)
     featured = models.BooleanField(default=True)
 
@@ -46,6 +51,10 @@ class Project(models.Model):
     @property
     def feature_list(self):
         return [line.strip() for line in self.features.splitlines() if line.strip()]
+
+    @property
+    def has_uploaded_screenshot(self):
+        return bool(self.screenshot and self.screenshot.storage.exists(self.screenshot.name))
 
 
 class Experience(models.Model):

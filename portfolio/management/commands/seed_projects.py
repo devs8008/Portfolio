@@ -19,6 +19,7 @@ PROJECTS = [
         ),
         "tech": "HTML, CSS, JavaScript, Google Maps Embed API, Responsive Web Design",
         "url": "https://restaurant-nine-beta-88.vercel.app/",
+        "static_screenshot": "portfolio/projects/showcase-home-desktop.png",
     },
     {
         "title": "Online-Exam-Platform",
@@ -39,6 +40,26 @@ PROJECTS = [
         ),
         "tech": "Python, Django, MySQL, Django Templates, Bootstrap 5.3.3, HTML5/CSS3, GitHub & Railway",
         "url": "https://online-exam-platform-production-099be624.up.railway.app/",
+        "static_screenshot": "portfolio/projects/exam-home-desktop.png",
+    },
+    {
+        "title": "SmileCraft Dental Clinic",
+        "slug": "smilecraft-dental-clinic",
+        "description": (
+            "A multi-page static website for a dental clinic in Vaishali Nagar, Jaipur, featuring "
+            "service listings, practitioner background, clinic hours, and an appointment booking layout "
+            "deployed on Cloudflare Workers."
+        ),
+        "features": "\n".join(
+            [
+                "Dedicated static pages for Home, About, Services, Contact, and Appointment booking",
+                "Responsive header with mobile menu drawer, direct phone link, and appointment action",
+                "Accessible semantic HTML5 and lightweight custom CSS/JavaScript served on Cloudflare Workers",
+            ]
+        ),
+        "tech": "HTML5, CSS3, JavaScript, Responsive Web Design, Cloudflare Workers",
+        "url": "https://freelancing-clinic.dev876651.workers.dev/",
+        "static_screenshot": "portfolio/projects/clinic-home-desktop.png",
     },
 ]
 
@@ -81,6 +102,7 @@ class Command(BaseCommand):
                     "features": data["features"],
                     "tech": data["tech"],
                     "url": data["url"],
+                    "static_screenshot": data["static_screenshot"],
                     "order": i,
                     "featured": True,
                 },

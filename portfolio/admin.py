@@ -8,7 +8,19 @@ class ProjectAdmin(admin.ModelAdmin):
     list_display = ("title", "slug", "order", "featured")
     list_editable = ("order", "featured")
     prepopulated_fields = {"slug": ("title",)}
-    fields = ("title", "slug", "description", "features", "tech", "url", "github_url", "screenshot", "order", "featured")
+    fields = (
+        "title",
+        "slug",
+        "description",
+        "features",
+        "tech",
+        "url",
+        "github_url",
+        "screenshot",
+        "static_screenshot",
+        "order",
+        "featured",
+    )
 
 
 @admin.register(Experience)
