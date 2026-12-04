@@ -232,7 +232,16 @@
       <p class="section-intro">
         Looking for Python and Django backend roles, and available for freelance business websites, dashboards, and backend systems.
       </p>
+      <div class="contact-actions">
+        <a class="btn btn--primary" href="mailto:{{ contact.email }}">Email me</a>
+        {% if has_resume %}
+        <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
+        {% endif %}
+      </div>
+    </div>
 
+    <div class="contact-panel">
+      <h3>Direct links</h3>
       <div class="contact-links">
         <div class="contact-link-row">
           <span class="contact-label">Email</span>
@@ -247,53 +256,7 @@
           <a href="{{ contact.github }}" target="_blank" rel="noopener">github.com/devs8008</a>
         </div>
       </div>
-
-      {% if has_resume %}
-      <div class="contact-resume">
-        <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
-      </div>
-      {% endif %}
     </div>
-
-    <form class="contact-form" id="contact-form" method="post" action="{% url 'index' %}#contact" novalidate>
-      {% csrf_token %}
-      <div class="visually-hidden" aria-hidden="true">
-        <label for="{{ contact_form.website.id_for_label }}">Website</label>
-        {{ contact_form.website }}
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="{{ contact_form.name.id_for_label }}">Name</label>
-          {{ contact_form.name }}
-          <p class="field-error" id="error-name">{% if contact_form.name.errors %}{{ contact_form.name.errors.0 }}{% endif %}</p>
-        </div>
-        <div class="field">
-          <label for="{{ contact_form.email.id_for_label }}">Email</label>
-          {{ contact_form.email }}
-          <p class="field-error" id="error-email">{% if contact_form.email.errors %}{{ contact_form.email.errors.0 }}{% endif %}</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="{{ contact_form.subject.id_for_label }}">Subject</label>
-        {{ contact_form.subject }}
-        <p class="field-error" id="error-subject">{% if contact_form.subject.errors %}{{ contact_form.subject.errors.0 }}{% endif %}</p>
-      </div>
-
-      <div class="field">
-        <label for="{{ contact_form.message.id_for_label }}">Message</label>
-        {{ contact_form.message }}
-        <p class="field-error" id="error-message">{% if contact_form.message.errors %}{{ contact_form.message.errors.0 }}{% endif %}</p>
-      </div>
-
-      <div class="form-footer">
-        <button class="btn btn--primary" type="submit" id="contact-submit">Send message</button>
-        <p class="form-status" id="contact-status" aria-live="polite">
-          {% if contact_sent %}Message received. Thanks for reaching out.{% endif %}
-        </p>
-      </div>
-    </form>
   </div>
 </section>
 {% endblock %}

@@ -8,7 +8,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import ContactMessage, DailyVisit, Experience, Project, Resume
+from .models import DailyVisit, Experience, Project, Resume
 
 TINY_PNG = (
     b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
@@ -73,7 +73,7 @@ class PortfolioTests(TestCase):
         self.assertIn("https://www.googletagmanager.com/gtm.js?id=GTM-T9RJKSQP", html)
         self.assertIn('id="term-form"', html)
         self.assertIn('id="term-input"', html)
-        self.assertIn('id="contact-form"', html)
+        self.assertNotIn('id="contact-form"', html)
         self.assertNotIn("Download Resume", html)
 
     def test_project_detail_and_screenshot_routes(self):
@@ -124,47 +124,6 @@ class PortfolioTests(TestCase):
                 self.assertEqual(download_resp["Content-Type"], "application/pdf")
                 self.assertIn("attachment;", download_resp["Content-Disposition"])
                 self.assertEqual(b"".join(download_resp.streaming_content), b"%PDF-1.4 sample")
-
-    def test_contact_form_submission_and_honeypot(self):
-        resp = self.client.post(
-            reverse("index"),
-            {
-                "name": "Recruiter",
-                "email": "recruiter@example.com",
-                "subject": "Backend Role",
-                "message": "Interested in discussing a Django position.",
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        self.assertEqual(ContactMessage.objects.count(), 1)
-
-        ajax_resp = self.client.post(
-            reverse("index"),
-            {
-                "name": "Client",
-                "email": "client@example.com",
-                "subject": "API Work",
-                "message": "Need a REST API built with DRF.",
-            },
-            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
-        )
-        self.assertEqual(ajax_resp.status_code, 200)
-        self.assertTrue(ajax_resp.json()["ok"])
-        self.assertEqual(ContactMessage.objects.count(), 2)
-
-        spam_resp = self.client.post(
-            reverse("index"),
-            {
-                "name": "Spam",
-                "email": "spam@example.com",
-                "subject": "Promo",
-                "message": "Spam text",
-                "website": "https://spam.example.com",
-            },
-            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
-        )
-        self.assertEqual(spam_resp.status_code, 400)
-        self.assertEqual(ContactMessage.objects.count(), 2)
 
     def test_daily_weekly_monthly_analytics_and_404(self):
         today = timezone.localdate()

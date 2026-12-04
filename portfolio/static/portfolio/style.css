@@ -696,10 +696,30 @@
   margin-bottom: var(--space-md);
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.contact-panel {
+  padding: var(--space-lg);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.contact-panel h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
 .contact-links {
   display: grid;
   gap: var(--space-sm);
-  margin-block: var(--space-lg);
 }
 
 .contact-link-row {
@@ -707,6 +727,13 @@
   grid-template-columns: 88px minmax(0, 1fr);
   gap: var(--space-sm);
   align-items: baseline;
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.contact-link-row:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .contact-label {
@@ -725,97 +752,6 @@
 .contact-link-row a:hover {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
-}
-
-.contact-form {
-  display: grid;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
-}
-
-.field {
-  display: grid;
-  gap: var(--space-xs);
-}
-
-.field label {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-ink-2);
-}
-
-.field input,
-.field textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: var(--space-sm) var(--space-md);
-  background: var(--color-paper-3);
-  border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-input);
-  color: var(--color-ink);
-  outline: 2px solid transparent;
-  outline-offset: -3px;
-  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-}
-
-.field textarea {
-  min-height: 128px;
-  resize: vertical;
-}
-
-.field input:hover,
-.field textarea:hover {
-  background: var(--color-paper-2);
-}
-
-.field input:focus-visible,
-.field textarea:focus-visible {
-  outline-color: var(--color-focus);
-  border-color: var(--color-ink-2);
-}
-
-.field input[aria-invalid="true"],
-.field textarea[aria-invalid="true"] {
-  border-color: var(--color-error);
-}
-
-.field input:disabled,
-.field textarea:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.field-error {
-  min-height: 1lh;
-  font-size: var(--text-xs);
-  color: var(--color-error);
-}
-
-.form-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.form-status {
-  font-size: var(--text-sm);
-  color: var(--color-success);
-}
-
-.form-status.is-error {
-  color: var(--color-error);
 }
 
 /* Project detail and 404 */
@@ -1087,15 +1023,14 @@
   }
 
   .timeline-item,
-  .skills-grid,
-  .form-grid {
+  .skills-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 30rem) {
   .project-card,
-  .contact-form,
+  .contact-panel,
   .education-panel,
   .sidebar-panel,
   .skill-group {

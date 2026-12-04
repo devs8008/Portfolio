@@ -3,12 +3,10 @@ import os
 from datetime import timedelta
 
 from django.db.models import F
-from django.http import FileResponse, Http404, JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
-from .forms import ContactForm
 from .models import DailyVisit, Experience, Project, Resume
 
 CONTACT = {
@@ -79,30 +77,12 @@ def _base_context():
 
 
 def index(request):
-    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
-
-    if request.method == "POST":
-        form = ContactForm(request.POST)
-        if form.is_valid():
-            form.save()
-            msg = "Message received. Thanks for reaching out."
-            if is_ajax:
-                return JsonResponse({"ok": True, "message": msg})
-            return redirect(f"{reverse('index')}?sent=1#contact")
-        if is_ajax:
-            return JsonResponse({"ok": False, "errors": form.errors}, status=400)
-    else:
-        if not request.GET.get("sent"):
-            _record_visit(request)
-        form = ContactForm()
-
+    _record_visit(request)
     context = {
         **_base_context(),
         "projects": Project.objects.filter(featured=True),
         "experiences": Experience.objects.filter(is_active=True),
         "skill_groups": SKILL_GROUPS,
-        "contact_form": form,
-        "contact_sent": request.GET.get("sent") == "1",
     }
     return render(request, "portfolio/index.html", context)
 
