@@ -67,6 +67,7 @@ class PortfolioTests(TestCase):
         self.assertIn("exam-home-desktop.png", html)
         self.assertIn("clinic-home-desktop.png", html)
         self.assertIn("JECRC University", html)
+        self.assertIn("Volunteer, Aashayein Blood Donation Camp (2022, 2023)", html)
         self.assertIn("mailto:dev876651@gmail.com", html)
         self.assertIn("https://www.linkedin.com/in/dev-saini-8107ba252/", html)
         self.assertIn("https://github.com/devs8008", html)
