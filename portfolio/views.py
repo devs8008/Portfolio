@@ -1,6 +1,5 @@
 import mimetypes
 import os
-from datetime import timedelta
 
 from django.db.models import F
 from django.http import FileResponse, Http404
@@ -49,30 +48,10 @@ def _record_visit(request):
     DailyVisit.objects.filter(pk=visit.pk).update(views=F("views") + 1)
 
 
-def _get_analytics():
-    """Return daily, 7-day, and 30-day page view totals."""
-    today = timezone.localdate()
-    week_start = today - timedelta(days=6)
-    month_start = today - timedelta(days=29)
-
-    rows = DailyVisit.objects.filter(date__gte=month_start).values_list("date", "views")
-    daily = 0
-    weekly = 0
-    monthly = 0
-    for day, views in rows:
-        monthly += views
-        if day >= week_start:
-            weekly += views
-        if day == today:
-            daily += views
-    return {"today": daily, "week": weekly, "month": monthly}
-
-
 def _base_context():
     return {
         "contact": CONTACT,
         "has_resume": _get_active_resume() is not None,
-        "analytics": _get_analytics(),
     }
 
 

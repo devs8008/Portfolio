@@ -139,7 +139,8 @@ class PortfolioTests(TestCase):
         self.assertEqual(today_row.views, 1)
 
         resp = self.client.get(reverse("index"))
-        self.assertEqual(resp.context["analytics"], {"today": 2, "week": 7, "month": 17})
+        self.assertNotIn("analytics-strip", resp.content.decode())
+        self.assertEqual(DailyVisit.objects.get(date=today).views, 2)
 
         missing = self.client.get("/does-not-exist/")
         self.assertEqual(missing.status_code, 404)
