@@ -1,238 +1,291 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9RJKSQP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dev Saini – Backend Developer</title>
-<link rel="stylesheet" href="{% static 'portfolio/style.css' %}">
-</head>
-<body>
-<nav><div class="wrap"><a class="logo" href="#home">dev_saini<span>_</span></a>
-<ul><li><a class="on" href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+{% extends "portfolio/base.html" %}
 
-<main class="wrap">
-<div class="hero" id="home">
-<div>
-<div class="kicker">BACKEND DEVELOPER</div>
-<h1>Dev Saini</h1>
-<p class="stack-line">Python · Django · MySQL</p>
-<p class="lead">I build backend systems for real teams. Clean code, clear structure, no fluff.</p>
-<div class="links"><a class="btn" href="#projects">View My Work →</a>{% if has_resume %}<a class="btn" href="{% url 'resume_download' %}" download>Download Resume ↓</a>{% endif %}</div>
-</div>
-<div class="term" id="terminal">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>powershell — dev_saini</b></div>
-<div class="body" id="term-body">
-<div class="c"># dev_saini/backend</div>
-<div><span class="cmd">PS C:\dev_saini&gt; python manage.py runserver</span></div>
-<div>Watching for file changes...</div>
-<div>Starting development server at</div>
-<div class="url">http://127.0.0.1:8000/</div>
-<div>Quit the server with CTRL-BREAK.</div>
-<div class="c" style="margin-top:14px"># try: print("hello")</div>
-<div id="term-history"></div>
-<form class="prompt-line" id="term-form" autocomplete="off">
-<label class="cmd" for="term-input">PS C:\dev_saini&gt;</label>
-<input id="term-input" class="term-input" type="text" placeholder='print("hello")' aria-label="Python print statement input" spellcheck="false" autocapitalize="off">
-</form>
-</div></div>
-</div>
-</main>
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-role">Dev Saini, Python Backend Developer</p>
+      <h1 id="hero-heading">Building reliable backend systems with Python.</h1>
+      <p class="hero-lead">
+        I’m a Python Backend Developer focused on Django, REST APIs, databases and building practical software solutions.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#projects">View Projects</a>
+        {% if has_resume %}
+        <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
+        {% endif %}
+        <a class="btn btn--quiet" href="#contact">Contact Me</a>
+      </div>
+      <ul class="hero-links" aria-label="Developer profiles">
+        <li><a href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
+      </ul>
+    </div>
 
-<section><div class="wrap">
-<div class="label">TECH STACK</div>
-<div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">DRF / REST APIs</span><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">Render</span><span class="chip">Railway</span><span class="chip">Deployment</span></div>
-</div></section>
+    <aside class="console" id="terminal" aria-label="Interactive Python console">
+      <div class="console-head">
+        <span class="console-title">Python console</span>
+        <span class="console-meta">Django 5, MySQL, REST APIs</span>
+      </div>
+      <div class="console-body" id="term-body">
+        <div class="console-muted"># backend runtime summary</div>
+        <div class="console-line"><span class="console-accent">stack</span> = ["Python", "Django", "DRF", "MySQL", "PostgreSQL"]</div>
+        <div class="console-line"><span class="console-accent">focus</span> = "backend architecture, APIs, database systems"</div>
+        <div class="console-muted console-gap"># try print("hello") or clear</div>
+        <div id="term-history" aria-live="polite"></div>
+        <form class="prompt-line" id="term-form" autocomplete="off">
+          <label class="console-accent prompt-label" for="term-input">&gt;&gt;&gt;</label>
+          <input
+            id="term-input"
+            class="term-input"
+            type="text"
+            placeholder='print("hello")'
+            aria-label="Python print statement input"
+            spellcheck="false"
+            autocapitalize="off"
+          >
+        </form>
+      </div>
+    </aside>
+  </div>
+</section>
 
-<section id="projects"><div class="wrap">
-<div class="label">FEATURED PROJECTS</div>
-<div class="cards">
-{% for p in projects %}<div class="card"><h3>{{ p.title }}</h3><p>{{ p.description }}</p><div class="sm">{% for t in p.tech_list %}<span>{{ t }}</span>{% endfor %}</div>{% if p.url %}<a class="v" href="{{ p.url }}" target="_blank" rel="noopener">View →</a>{% endif %}</div>
-{% empty %}<p>No projects yet. Add some in the admin.</p>{% endfor %}
-</div></div></section>
+<section id="projects" class="section section--banded" aria-labelledby="projects-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="projects-heading">Selected projects</h2>
+      <p class="section-intro">Production web applications, backend systems, and client templates.</p>
+    </div>
 
-<section id="about"><div class="wrap">
-<div class="label">ABOUT</div>
-<div class="about">
-<div>
-<h3>Junior Software Developer, AssessInfra Technology</h3>
-<p class="m">Feb 2026 – present</p>
-<ul><li>Building exam software for the MHT-CET with Python, Django and MySQL.</li><li>Built an internal dashboard for the team.</li><li>Worked on infrastructure audits for exam centres.</li></ul>
-</div>
-<div>
-<h3>B.Tech in Computer Science, JECRC University</h3>
-<p class="m">2022 – 2026 · CGPA 7.5</p>
-<ul><li>Top 50 finalist, Smart India Hackathon 2024.</li><li>Internships at AssessInfra Technology and Plasmid.</li></ul>
-</div>
-</div></div></section>
+    <div class="project-list">
+      {% for project in projects %}
+      <article class="project-card" data-reveal>
+        <div class="project-media">
+          {% if project.screenshot %}
+          <figure class="project-figure">
+            <img
+              src="{% url 'project_screenshot' project.slug %}"
+              alt="{{ project.title }} screenshot"
+              loading="lazy"
+            >
+          </figure>
+          {% else %}
+          <figure class="project-figure project-figure--placeholder" data-slot="project-{{ project.slug }}">
+            <div class="shot-placeholder">
+              <span class="shot-label">Screenshot slot</span>
+              <span class="shot-title">{{ project.title }}</span>
+              <span class="shot-note">Upload screenshot in Django Admin</span>
+            </div>
+          </figure>
+          {% endif %}
+        </div>
 
-<section id="contact" class="cta"><div class="wrap">
-<h2>Let's work together</h2>
-<p>I'm looking for Django backend roles and taking on freelance projects: business websites, dashboards and backend systems.</p>
-<div class="cta-actions">
-{% if has_resume %}<span>Hiring? <a class="cta-link" href="{% url 'resume_download' %}" download>Download resume</a></span><span class="sep" aria-hidden="true">·</span>{% endif %}<span>Have a project? <a class="cta-link" href="mailto:{{ contact.email }}">Email me</a></span>
-</div>
-<div class="cta-meta">
-<a href="mailto:{{ contact.email }}">{{ contact.email }}</a><span class="sep" aria-hidden="true">·</span><a href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><span class="sep" aria-hidden="true">·</span><a href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a>
-</div>
-</div></section>
+        <div class="project-body">
+          <div class="project-top">
+            <h3>
+              <a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a>
+            </h3>
+            <p class="project-desc">{{ project.description }}</p>
+          </div>
 
-<footer><div class="wrap"><a class="logo" href="#home">dev_saini<span>_</span></a>
-<div><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-<span>© 2026 Dev Saini</span></div></footer>
+          {% if project.feature_list %}
+          <ul class="feature-list">
+            {% for feat in project.feature_list|slice:":3" %}
+            <li>{{ feat }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
 
-<script>
-(function () {
-    const term = document.getElementById("terminal");
-    const body = document.getElementById("term-body");
-    const historyEl = document.getElementById("term-history");
-    const form = document.getElementById("term-form");
-    const input = document.getElementById("term-input");
-    if (!term || !body || !historyEl || !form || !input) return;
+          <ul class="tech-list" aria-label="Technologies used">
+            {% for item in project.tech_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
 
-    const cmdHistory = [];
-    let historyIdx = -1;
+          <div class="project-actions">
+            <a class="link-action" href="{% url 'project_detail' project.slug %}">Project details</a>
+            {% if project.url %}
+            <a class="link-action" href="{{ project.url }}" target="_blank" rel="noopener">Live demo</a>
+            {% endif %}
+            {% if project.github_url %}
+            <a class="link-action" href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub repo</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <p class="empty-note">No featured projects added yet. Add projects from the Django Admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-    function parsePrint(raw) {
-        const match = raw.match(/^print\s*\(([\s\S]*)\)$/);
-        if (!match) {
-            return { ok: false, error: 'Only basic Python print("...") statements are supported (or "clear").' };
-        }
-        const inner = match[1];
-        let i = 0;
-        const args = [];
-        const skipWs = () => {
-            while (i < inner.length && /\s/.test(inner[i])) i++;
-        };
+<section id="experience" class="section" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="experience-heading">Experience</h2>
+      <p class="section-intro">Backend engineering, database management, and production system troubleshooting.</p>
+    </div>
 
-        skipWs();
-        if (i === inner.length) {
-            return { ok: true, output: "" };
-        }
+    <ol class="timeline">
+      {% for item in experiences %}
+      <li class="timeline-item" data-reveal>
+        <div class="timeline-meta">
+          <p class="timeline-period num">{{ item.period }}</p>
+          <p class="timeline-company">{{ item.company }}</p>
+          {% if item.tech_list %}
+          <ul class="tech-list" aria-label="Technologies">
+            {% for t in item.tech_list %}
+            <li>{{ t }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        <div class="timeline-body">
+          <h3>{{ item.role }}</h3>
+          <ul class="bullet-list">
+            {% for point in item.responsibility_list %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </li>
+      {% empty %}
+      <li class="timeline-item">
+        <div class="timeline-body">
+          <h3>Junior Software Developer</h3>
+          <p>AssessInfra Technology</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
 
-        while (i < inner.length) {
-            skipWs();
-            if (i >= inner.length) break;
+<section id="skills" class="section section--banded" aria-labelledby="skills-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="skills-heading">Technical skills</h2>
+      <p class="section-intro">Core backend languages, frameworks, relational databases, and workflow tools.</p>
+    </div>
 
-            const ch = inner[i];
-            if (ch === '"' || ch === "'") {
-                const quote = ch;
-                i++;
-                let str = "";
-                let closed = false;
-                while (i < inner.length) {
-                    const c = inner[i++];
-                    if (c === "\\") {
-                        if (i >= inner.length) {
-                            return { ok: false, error: "SyntaxError: unterminated string literal" };
-                        }
-                        const esc = inner[i++];
-                        if (esc === "n") str += "\n";
-                        else if (esc === "t") str += "\t";
-                        else str += esc;
-                    } else if (c === quote) {
-                        closed = true;
-                        break;
-                    } else {
-                        str += c;
-                    }
-                }
-                if (!closed) {
-                    return { ok: false, error: "SyntaxError: unterminated string literal" };
-                }
-                args.push(str);
-            } else {
-                const start = i;
-                while (i < inner.length && inner[i] !== ",") i++;
-                const token = inner.slice(start, i).trim();
-                if (!token) {
-                    return { ok: false, error: "SyntaxError: invalid syntax" };
-                }
-                if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(token) || token === "True" || token === "False" || token === "None") {
-                    args.push(token);
-                } else if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(token)) {
-                    return { ok: false, error: `NameError: name '${token}' is not defined` };
-                } else {
-                    return { ok: false, error: 'SyntaxError: try print("hello")' };
-                }
-            }
+    <div class="skills-grid">
+      {% for group_name, items in skill_groups %}
+      <section class="skill-group" aria-labelledby="skill-{{ group_name|slugify }}" data-reveal>
+        <h3 id="skill-{{ group_name|slugify }}">{{ group_name }}</h3>
+        <ul class="skill-items">
+          {% for skill in items %}
+          <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-            skipWs();
-            if (i < inner.length) {
-                if (inner[i] === ",") {
-                    i++;
-                } else {
-                    return { ok: false, error: "SyntaxError: invalid syntax" };
-                }
-            }
-        }
+<section id="about" class="section" aria-labelledby="about-heading">
+  <div class="container about-grid">
+    <div>
+      <h2 id="about-heading">About</h2>
+      <p class="about-copy">
+        I am a B.Tech Computer Science and Engineering student at JECRC University with professional experience building and supporting Python, Django, and MySQL applications.
+      </p>
+      <p class="about-copy">
+        My work focuses on backend application architecture, relational database querying, authentication workflows, and diagnosing production system and database issues.
+      </p>
+    </div>
 
-        return { ok: true, output: args.join(" ") };
-    }
+    <div class="education-panel">
+      <h3>Education and milestones</h3>
+      <dl class="fact-list">
+        <div class="fact-row">
+          <dt>Degree</dt>
+          <dd>B.Tech in Computer Science and Engineering, JECRC University, Jaipur</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Duration and grade</dt>
+          <dd class="num">2022 - 2026, CGPA 7.5 / 10</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Achievement</dt>
+          <dd>Top 50 Finalist, Smart India Hackathon 2024</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-    function appendLine(text, className) {
-        const div = document.createElement("div");
-        if (className) div.className = className;
-        div.textContent = text === "" ? "\u00a0" : text;
-        historyEl.appendChild(div);
-    }
+<section id="contact" class="section section--banded" aria-labelledby="contact-heading">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h2 id="contact-heading">Let’s work together</h2>
+      <p class="section-intro">
+        Looking for Python and Django backend roles, and available for freelance business websites, dashboards, and backend systems.
+      </p>
 
-    term.addEventListener("click", function () {
-        if (!window.getSelection().toString()) {
-            input.focus();
-        }
-    });
+      <div class="contact-links">
+        <div class="contact-link-row">
+          <span class="contact-label">Email</span>
+          <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+        </div>
+        <div class="contact-link-row">
+          <span class="contact-label">LinkedIn</span>
+          <a href="{{ contact.linkedin }}" target="_blank" rel="noopener">linkedin.com/in/dev-saini-8107ba252</a>
+        </div>
+        <div class="contact-link-row">
+          <span class="contact-label">GitHub</span>
+          <a href="{{ contact.github }}" target="_blank" rel="noopener">github.com/devs8008</a>
+        </div>
+      </div>
 
-    input.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowUp") {
-            if (!cmdHistory.length) return;
-            e.preventDefault();
-            historyIdx = historyIdx <= 0 ? 0 : historyIdx - 1;
-            input.value = cmdHistory[historyIdx];
-        } else if (e.key === "ArrowDown") {
-            if (!cmdHistory.length) return;
-            e.preventDefault();
-            if (historyIdx >= cmdHistory.length - 1) {
-                historyIdx = cmdHistory.length;
-                input.value = "";
-            } else {
-                historyIdx++;
-                input.value = cmdHistory[historyIdx];
-            }
-        }
-    });
+      {% if has_resume %}
+      <div class="contact-resume">
+        <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
+      </div>
+      {% endif %}
+    </div>
 
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const raw = input.value;
-        const trimmed = raw.trim();
-        input.value = "";
-        if (!trimmed) return;
+    <form class="contact-form" id="contact-form" method="post" action="{% url 'index' %}#contact" novalidate>
+      {% csrf_token %}
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="{{ contact_form.website.id_for_label }}">Website</label>
+        {{ contact_form.website }}
+      </div>
 
-        cmdHistory.push(raw);
-        historyIdx = cmdHistory.length;
+      <div class="form-grid">
+        <div class="field">
+          <label for="{{ contact_form.name.id_for_label }}">Name</label>
+          {{ contact_form.name }}
+          <p class="field-error" id="error-name">{% if contact_form.name.errors %}{{ contact_form.name.errors.0 }}{% endif %}</p>
+        </div>
+        <div class="field">
+          <label for="{{ contact_form.email.id_for_label }}">Email</label>
+          {{ contact_form.email }}
+          <p class="field-error" id="error-email">{% if contact_form.email.errors %}{{ contact_form.email.errors.0 }}{% endif %}</p>
+        </div>
+      </div>
 
-        if (trimmed === "clear" || trimmed === "cls") {
-            historyEl.textContent = "";
-            return;
-        }
+      <div class="field">
+        <label for="{{ contact_form.subject.id_for_label }}">Subject</label>
+        {{ contact_form.subject }}
+        <p class="field-error" id="error-subject">{% if contact_form.subject.errors %}{{ contact_form.subject.errors.0 }}{% endif %}</p>
+      </div>
 
-        appendLine("PS C:\\dev_saini> " + raw, "cmd");
-        const result = parsePrint(trimmed);
-        if (result.ok) {
-            appendLine(result.output, "term-out");
-        } else {
-            appendLine(result.error, "term-err");
-        }
-        body.scrollTop = body.scrollHeight;
-    });
-})();
-</script>
-</body>
-</html>
+      <div class="field">
+        <label for="{{ contact_form.message.id_for_label }}">Message</label>
+        {{ contact_form.message }}
+        <p class="field-error" id="error-message">{% if contact_form.message.errors %}{{ contact_form.message.errors.0 }}{% endif %}</p>
+      </div>
+
+      <div class="form-footer">
+        <button class="btn btn--primary" type="submit" id="contact-submit">Send message</button>
+        <p class="form-status" id="contact-status" aria-live="polite">
+          {% if contact_sent %}Message received. Thanks for reaching out.{% endif %}
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

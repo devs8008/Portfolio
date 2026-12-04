@@ -1,7 +1,24 @@
+# Local database, uploads, and build output
 db.sqlite3
 staticfiles/
 media/
+
+# Python / virtualenvs / logs
 __pycache__/
-*.pyc
+*.py[cod]
 venv/
+.venv/
+*.log
+
+# Environment & secrets
 .env
+.env.*
+
+# Agent skills & editor/OS files (not needed in deployment)
+.agents/
+.hallmark/
+skills-lock.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

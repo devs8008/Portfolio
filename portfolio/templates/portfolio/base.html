@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9RJKSQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}Dev Saini | Python Backend Developer{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Portfolio of Dev Saini, a Python Backend Developer focused on Django, REST APIs, MySQL, PostgreSQL, and practical web applications.{% endblock %}">
+<meta property="og:title" content="{% block og_title %}Dev Saini | Python Backend Developer{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Python Backend Developer building Django web applications, REST APIs, and database-driven systems.{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Rethink+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'portfolio/style.css' %}">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="{% url 'index' %}">dev_saini<span>_</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="nav-toggle">
+      Menu
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="{% url 'index' %}#projects">Projects</a></li>
+        <li><a href="{% url 'index' %}#experience">Experience</a></li>
+        <li><a href="{% url 'index' %}#skills">Skills</a></li>
+        <li><a href="{% url 'index' %}#about">About</a></li>
+        <li><a href="{% url 'index' %}#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="wordmark" href="{% url 'index' %}">dev_saini<span>_</span></a>
+      <p class="footer-note">Python Backend Developer, Jaipur</p>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href="{% url 'index' %}#projects">Projects</a></li>
+      <li><a href="{% url 'index' %}#experience">Experience</a></li>
+      <li><a href="{% url 'index' %}#skills">Skills</a></li>
+      <li><a href="{% url 'index' %}#about">About</a></li>
+      <li><a href="{% url 'index' %}#contact">Contact</a></li>
+      {% if has_resume %}
+      <li><a href="{% url 'resume_download' %}" download>Resume</a></li>
+      {% endif %}
+    </ul>
+
+    <div class="footer-meta">
+      <dl class="analytics-strip" aria-label="Site page views">
+        <div>
+          <dt>Today</dt>
+          <dd class="num">{{ analytics.today }}</dd>
+        </div>
+        <div>
+          <dt>7 days</dt>
+          <dd class="num">{{ analytics.week }}</dd>
+        </div>
+        <div>
+          <dt>30 days</dt>
+          <dd class="num">{{ analytics.month }}</dd>
+        </div>
+      </dl>
+      <p class="copyright">2026 Dev Saini</p>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'portfolio/app.js' %}" defer></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+</body>
+</html>

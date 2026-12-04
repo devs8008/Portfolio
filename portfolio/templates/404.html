@@ -1,0 +1,20 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Page not found | Dev Saini{% endblock %}
+{% block meta_description %}The requested page could not be found on Dev Saini's portfolio.{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-heading">
+  <div class="container error-inner">
+    <p class="error-code num">404</p>
+    <h1 id="error-heading">That page does not exist.</h1>
+    <p class="hero-lead">
+      The requested page could not be found on this site.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="{% url 'index' %}">Return home</a>
+      <a class="btn btn--secondary" href="{% url 'index' %}#projects">View projects</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

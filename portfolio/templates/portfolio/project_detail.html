@@ -1,0 +1,102 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}{{ project.title }} | Dev Saini{% endblock %}
+{% block meta_description %}{{ project.description|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ project.title }} | Dev Saini{% endblock %}
+{% block og_description %}{{ project.description|truncatechars:155 }}{% endblock %}
+
+{% block content %}
+<article class="detail-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'index' %}#projects">Back to projects</a>
+    </nav>
+
+    <header class="detail-header">
+      <h1>{{ project.title }}</h1>
+      <p class="detail-lead">{{ project.description }}</p>
+
+      <div class="detail-actions">
+        {% if project.url %}
+        <a class="btn btn--primary" href="{{ project.url }}" target="_blank" rel="noopener">Live demo</a>
+        {% endif %}
+        {% if project.github_url %}
+        <a class="btn btn--secondary" href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub repository</a>
+        {% endif %}
+        <a class="btn btn--quiet" href="{% url 'index' %}#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        {% if project.screenshot %}
+        <figure class="project-figure project-figure--large">
+          <img src="{% url 'project_screenshot' project.slug %}" alt="{{ project.title }} screenshot">
+          <figcaption>{{ project.title }} application view</figcaption>
+        </figure>
+        {% else %}
+        <figure class="project-figure project-figure--placeholder project-figure--large" data-slot="detail-{{ project.slug }}">
+          <div class="shot-placeholder">
+            <span class="shot-label">Screenshot slot</span>
+            <span class="shot-title">{{ project.title }}</span>
+            <span class="shot-note">Upload a screenshot from Django Admin to display it here.</span>
+          </div>
+        </figure>
+        {% endif %}
+
+        {% if project.feature_list %}
+        <section class="detail-section" aria-labelledby="features-heading">
+          <h2 id="features-heading">Key features</h2>
+          <ul class="bullet-list">
+            {% for feat in project.feature_list %}
+            <li>{{ feat }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      </div>
+
+      <aside class="detail-sidebar" aria-label="Project technical summary">
+        <div class="sidebar-panel">
+          <h2>Technologies used</h2>
+          <ul class="tech-list">
+            {% for item in project.tech_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+
+          <dl class="fact-list detail-facts">
+            <div class="fact-row">
+              <dt>Role</dt>
+              <dd>Backend and application engineering</dd>
+            </div>
+            {% if project.url %}
+            <div class="fact-row">
+              <dt>Deployment</dt>
+              <dd><a href="{{ project.url }}" target="_blank" rel="noopener">Live URL</a></dd>
+            </div>
+            {% endif %}
+            {% if project.github_url %}
+            <div class="fact-row">
+              <dt>Source</dt>
+              <dd><a href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub repository</a></dd>
+            </div>
+            {% endif %}
+          </dl>
+        </div>
+
+        {% if other_projects %}
+        <div class="sidebar-panel">
+          <h2>More projects</h2>
+          <ul class="other-projects">
+            {% for other in other_projects %}
+            <li><a href="{% url 'project_detail' other.slug %}">{{ other.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</article>
+{% endblock %}
