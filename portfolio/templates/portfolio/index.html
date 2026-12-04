@@ -3,261 +3,258 @@
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="hero-role">Dev Saini, Python Backend Developer</p>
-      <h1 id="hero-heading">Building reliable backend systems with Python.</h1>
-      <p class="hero-lead">
-        I’m a Python Backend Developer focused on Django, REST APIs, databases and building practical software solutions.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="#projects">View Projects</a>
-        {% if has_resume %}
-        <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
-        {% endif %}
-        <a class="btn btn--quiet" href="#contact">Contact Me</a>
-      </div>
-      <ul class="hero-links" aria-label="Developer profiles">
-        <li><a href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
-      </ul>
-    </div>
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="hero-role">Dev Saini, Python Backend Developer</p>
+            <h1 id="hero-heading">Building reliable backend systems with Python.</h1>
+            <p class="hero-lead">
+                I’m a Python Backend Developer focused on Django, REST APIs, databases and building practical software
+                solutions.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn--primary" href="#projects">View Projects</a>
+                {% if has_resume %}
+                <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
+                {% endif %}
+                <a class="btn btn--quiet" href="#contact">Contact Me</a>
+            </div>
+            <ul class="hero-links" aria-label="Developer profiles">
+                <li><a href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
+            </ul>
+        </div>
 
-    <aside class="console" id="terminal" aria-label="Interactive Python console">
-      <div class="console-head">
-        <span class="console-title">Python console</span>
-      </div>
-      <div class="console-body" id="term-body">
-        <div class="console-muted"># backend runtime summary</div>
-        <div class="console-line"><span class="console-accent">stack</span> = ["Python", "Django", "DRF", "MySQL", "PostgreSQL"]</div>
-        <div class="console-line"><span class="console-accent">focus</span> = "backend architecture, APIs, database systems"</div>
-        <div class="console-muted console-gap"># try print("hello") or clear</div>
-        <div id="term-history" aria-live="polite"></div>
-        <form class="prompt-line" id="term-form" autocomplete="off">
-          <label class="console-accent prompt-label" for="term-input">&gt;&gt;&gt;</label>
-          <input
-            id="term-input"
-            class="term-input"
-            type="text"
-            placeholder='print("hello")'
-            aria-label="Python print statement input"
-            spellcheck="false"
-            autocapitalize="off"
-          >
-        </form>
-      </div>
-    </aside>
-  </div>
+        <aside class="console" id="terminal" aria-label="Interactive Python console">
+            <div class="console-head">
+                <span class="console-title">Python console</span>
+            </div>
+            <div class="console-body" id="term-body">
+                <div class="console-muted"># backend runtime summary</div>
+                <div class="console-line"><span class="console-accent">stack</span> = ["Python", "Django", "DRF",
+                    "MySQL", "PostgreSQL"]</div>
+                <div class="console-line"><span class="console-accent">focus</span> = "backend architecture, APIs,
+                    database systems"</div>
+                <div class="console-muted console-gap"># try print("hello") or clear</div>
+                <div id="term-history" aria-live="polite"></div>
+                <form class="prompt-line" id="term-form" autocomplete="off">
+                    <label class="console-accent prompt-label" for="term-input">&gt;&gt;&gt;</label>
+                    <input id="term-input" class="term-input" type="text" placeholder='print("hello")'
+                        aria-label="Python print statement input" spellcheck="false" autocapitalize="off">
+                </form>
+            </div>
+        </aside>
+    </div>
 </section>
 
 <section id="projects" class="section section--banded" aria-labelledby="projects-heading">
-  <div class="container">
-    <div class="section-head">
-      <h2 id="projects-heading">Selected projects</h2>
-      <p class="section-intro">Production web applications, backend systems, and client templates.</p>
-    </div>
-
-    <div class="project-list">
-      {% for project in projects %}
-      <article class="project-card" data-reveal>
-        <div class="project-media">
-          {% if project.has_uploaded_screenshot %}
-          <figure class="project-figure">
-            <img
-              src="{% url 'project_screenshot' project.slug %}"
-              alt="{{ project.title }} screenshot"
-              loading="lazy"
-            >
-          </figure>
-          {% elif project.static_screenshot %}
-          <figure class="project-figure">
-            <img
-              src="{% static project.static_screenshot %}"
-              alt="{{ project.title }} screenshot"
-              loading="lazy"
-            >
-          </figure>
-          {% else %}
-          <figure class="project-figure project-figure--placeholder" data-slot="project-{{ project.slug }}">
-            <div class="shot-placeholder">
-              <span class="shot-label">Screenshot slot</span>
-              <span class="shot-title">{{ project.title }}</span>
-              <span class="shot-note">Upload screenshot in Django Admin</span>
-            </div>
-          </figure>
-          {% endif %}
+    <div class="container">
+        <div class="section-head">
+            <h2 id="projects-heading">Selected projects</h2>
+            <p class="section-intro">Production web applications, backend systems, and client templates.</p>
         </div>
 
-        <div class="project-body">
-          <div class="project-top">
-            <h3>
-              <a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a>
-            </h3>
-            <p class="project-desc">{{ project.description }}</p>
-          </div>
+        <div class="project-list">
+            {% for project in projects %}
+            <article class="project-card" data-reveal>
+                <div class="project-media">
+                    {% if project.has_uploaded_screenshot %}
+                    <figure class="project-figure">
+                        <img src="{% url 'project_screenshot' project.slug %}" alt="{{ project.title }} screenshot"
+                            loading="lazy">
+                    </figure>
+                    {% elif project.static_screenshot %}
+                    <figure class="project-figure">
+                        <img src="{% static project.static_screenshot %}" alt="{{ project.title }} screenshot"
+                            loading="lazy">
+                    </figure>
+                    {% else %}
+                    <figure class="project-figure project-figure--placeholder" data-slot="project-{{ project.slug }}">
+                        <div class="shot-placeholder">
+                            <span class="shot-label">Screenshot slot</span>
+                            <span class="shot-title">{{ project.title }}</span>
+                            <span class="shot-note">Upload screenshot in Django Admin</span>
+                        </div>
+                    </figure>
+                    {% endif %}
+                </div>
 
-          {% if project.feature_list %}
-          <ul class="feature-list">
-            {% for feat in project.feature_list|slice:":3" %}
-            <li>{{ feat }}</li>
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>
+                            <a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a>
+                        </h3>
+                        <p class="project-desc">{{ project.description }}</p>
+                    </div>
+
+                    {% if project.feature_list %}
+                    <ul class="feature-list">
+                        {% for feat in project.feature_list|slice:":3" %}
+                        <li>{{ feat }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    <ul class="tech-list" aria-label="Technologies used">
+                        {% for item in project.tech_list %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="project-actions">
+                        <a class="link-action" href="{% url 'project_detail' project.slug %}">Project details</a>
+                        {% if project.url %}
+                        <a class="link-action" href="{{ project.url }}" target="_blank" rel="noopener">Live demo</a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a class="link-action" href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub
+                            repo</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty-note">No featured projects added yet. Add projects from the Django Admin.</p>
             {% endfor %}
-          </ul>
-          {% endif %}
-
-          <ul class="tech-list" aria-label="Technologies used">
-            {% for item in project.tech_list %}
-            <li>{{ item }}</li>
-            {% endfor %}
-          </ul>
-
-          <div class="project-actions">
-            <a class="link-action" href="{% url 'project_detail' project.slug %}">Project details</a>
-            {% if project.url %}
-            <a class="link-action" href="{{ project.url }}" target="_blank" rel="noopener">Live demo</a>
-            {% endif %}
-            {% if project.github_url %}
-            <a class="link-action" href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub repo</a>
-            {% endif %}
-          </div>
         </div>
-      </article>
-      {% empty %}
-      <p class="empty-note">No featured projects added yet. Add projects from the Django Admin.</p>
-      {% endfor %}
     </div>
-  </div>
 </section>
 
 <section id="experience" class="section" aria-labelledby="experience-heading">
-  <div class="container">
-    <div class="section-head">
-      <h2 id="experience-heading">Experience</h2>
-      <p class="section-intro">Backend engineering, database management, and production system troubleshooting.</p>
-    </div>
+    <div class="container">
+        <div class="section-head">
+            <h2 id="experience-heading">Experience</h2>
+            <p class="section-intro">Backend engineering, database management, and production system troubleshooting.
+            </p>
+        </div>
 
-    <ol class="timeline">
-      {% for item in experiences %}
-      <li class="timeline-item" data-reveal>
-        <div class="timeline-meta">
-          <p class="timeline-period num">{{ item.period }}</p>
-          <p class="timeline-company">{{ item.company }}</p>
-          {% if item.tech_list %}
-          <ul class="tech-list" aria-label="Technologies">
-            {% for t in item.tech_list %}
-            <li>{{ t }}</li>
+        <ol class="timeline">
+            {% for item in experiences %}
+            <li class="timeline-item" data-reveal>
+                <div class="timeline-meta">
+                    <p class="timeline-period num">{{ item.period }}</p>
+                    <p class="timeline-company">{{ item.company }}</p>
+                    {% if item.tech_list %}
+                    <ul class="tech-list" aria-label="Technologies">
+                        {% for t in item.tech_list %}
+                        <li>{{ t }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="timeline-body">
+                    <h3>{{ item.role }}</h3>
+                    <ul class="bullet-list">
+                        {% for point in item.responsibility_list %}
+                        <li>{{ point }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </li>
+            {% empty %}
+            <li class="timeline-item">
+                <div class="timeline-body">
+                    <h3>Junior Software Developer</h3>
+                    <p>AssessInfra Technology</p>
+                </div>
+            </li>
             {% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-        <div class="timeline-body">
-          <h3>{{ item.role }}</h3>
-          <ul class="bullet-list">
-            {% for point in item.responsibility_list %}
-            <li>{{ point }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </li>
-      {% empty %}
-      <li class="timeline-item">
-        <div class="timeline-body">
-          <h3>Junior Software Developer</h3>
-          <p>AssessInfra Technology</p>
-        </div>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
+        </ol>
+    </div>
 </section>
 
 <section id="skills" class="section section--banded" aria-labelledby="skills-heading">
-  <div class="container">
-    <div class="section-head">
-      <h2 id="skills-heading">Technical skills</h2>
-      <p class="section-intro">Core backend languages, frameworks, relational databases, and workflow tools.</p>
-    </div>
+    <div class="container">
+        <div class="section-head">
+            <h2 id="skills-heading">Technical skills</h2>
+            <p class="section-intro">Core backend languages, frameworks, relational databases, and workflow tools.</p>
+        </div>
 
-    <div class="skills-grid">
-      {% for group_name, items in skill_groups %}
-      <section class="skill-group" aria-labelledby="skill-{{ group_name|slugify }}" data-reveal>
-        <h3 id="skill-{{ group_name|slugify }}">{{ group_name }}</h3>
-        <ul class="skill-items">
-          {% for skill in items %}
-          <li>{{ skill }}</li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endfor %}
+        <div class="skills-grid">
+            {% for group_name, items in skill_groups %}
+            <section class="skill-group" aria-labelledby="skill-{{ group_name|slugify }}" data-reveal>
+                <h3 id="skill-{{ group_name|slugify }}">{{ group_name }}</h3>
+                <ul class="skill-items">
+                    {% for skill in items %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endfor %}
+        </div>
     </div>
-  </div>
 </section>
 
 <section id="about" class="section" aria-labelledby="about-heading">
-  <div class="container about-grid">
-    <div>
-      <h2 id="about-heading">About</h2>
-      <p class="about-copy">
-        I hold a B.Tech in Computer Science and Engineering from JECRC University, with professional experience building and supporting Python, Django, and MySQL applications.
-      </p>
-      <p class="about-copy">
-        My work focuses on backend application architecture, relational database querying, authentication workflows, and diagnosing production system and database issues.
-      </p>
-    </div>
+    <div class="container about-grid">
+        <div>
+            <h2 id="about-heading">About Me</h2>
+            <p class="about-copy">
+                I’m a Python Developer who enjoys building web applications and working with backend technologies like Django, Django REST Framework, and MySQL.
+            </p>
+            <p class="about-copy">
+                Currently working as a Junior Software Developer, I’m always exploring new things, improving my coding skills, and learning how to build better applications. I enjoy solving problems, working with databases, and turning ideas into something useful.
+            </p>
+            <p class="about-copy">
+                I believe in learning by building and getting better with every project I work on.
+            </p>
+        </div>
 
-    <div class="education-panel">
-      <h3>Education and milestones</h3>
-      <dl class="fact-list">
-        <div class="fact-row">
-          <dt>Degree</dt>
-          <dd>B.Tech in Computer Science and Engineering, JECRC University, Jaipur</dd>
+        <div class="education-panel">
+            <h3>Education and milestones</h3>
+            <dl class="fact-list">
+                <div class="fact-row">
+                    <dt>Degree</dt>
+                    <dd>B.Tech in Computer Science and Engineering, JECRC University, Jaipur</dd>
+                </div>
+                <div class="fact-row">
+                    <dt>Duration and grade</dt>
+                    <dd class="num">2022 - 2026, CGPA 7.5 / 10</dd>
+                </div>
+                <div class="fact-row">
+                    <dt>Achievement</dt>
+                    <dd>Top 50 Finalist, Smart India Hackathon 2024</dd>
+                    <dd>Volunteer, Aashayein Blood Donation Camp (2022, 2023)</dd>
+                </div>
+            </dl>
         </div>
-        <div class="fact-row">
-          <dt>Duration and grade</dt>
-          <dd class="num">2022 - 2026, CGPA 7.5 / 10</dd>
-        </div>
-        <div class="fact-row">
-          <dt>Achievement</dt>
-          <dd>Top 50 Finalist, Smart India Hackathon 2024</dd>
-          <dd>Volunteer, Aashayein Blood Donation Camp (2022, 2023)</dd>
-        </div>
-      </dl>
     </div>
-  </div>
 </section>
 
 <section id="contact" class="section section--banded" aria-labelledby="contact-heading">
-  <div class="container contact-grid">
-    <div class="contact-info">
-      <h2 id="contact-heading">Let’s work together</h2>
-      <p class="section-intro">
-        Looking for Python and Django backend roles, and available for freelance business websites, dashboards, and backend systems.
-      </p>
-      <div class="contact-actions">
-        <a class="btn btn--primary" href="mailto:{{ contact.email }}">Email me</a>
-        {% if has_resume %}
-        <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
-        {% endif %}
-      </div>
-    </div>
+    <div class="container contact-grid">
+        <div class="contact-info">
+            <h2 id="contact-heading">Let’s work together</h2>
+            <p class="section-intro">
+                Looking for Python and Django backend roles, and available for freelance business websites, dashboards,
+                and backend systems.
+            </p>
+            <div class="contact-actions">
+                <a class="btn btn--primary" href="mailto:{{ contact.email }}">Email me</a>
+                {% if has_resume %}
+                <a class="btn btn--secondary" href="{% url 'resume_download' %}" download>Download Resume</a>
+                {% endif %}
+            </div>
+        </div>
 
-    <div class="contact-panel">
-      <h3>Direct links</h3>
-      <div class="contact-links">
-        <div class="contact-link-row">
-          <span class="contact-label">Email</span>
-          <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+        <div class="contact-panel">
+            <h3>Direct links</h3>
+            <div class="contact-links">
+                <div class="contact-link-row">
+                    <span class="contact-label">Email</span>
+                    <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+                </div>
+                <div class="contact-link-row">
+                    <span class="contact-label">LinkedIn</span>
+                    <a href="{{ contact.linkedin }}" target="_blank"
+                        rel="noopener">linkedin.com/in/dev-saini-8107ba252</a>
+                </div>
+                <div class="contact-link-row">
+                    <span class="contact-label">GitHub</span>
+                    <a href="{{ contact.github }}" target="_blank" rel="noopener">github.com/devs8008</a>
+                </div>
+            </div>
         </div>
-        <div class="contact-link-row">
-          <span class="contact-label">LinkedIn</span>
-          <a href="{{ contact.linkedin }}" target="_blank" rel="noopener">linkedin.com/in/dev-saini-8107ba252</a>
-        </div>
-        <div class="contact-link-row">
-          <span class="contact-label">GitHub</span>
-          <a href="{{ contact.github }}" target="_blank" rel="noopener">github.com/devs8008</a>
-        </div>
-      </div>
     </div>
-  </div>
 </section>
 {% endblock %}
