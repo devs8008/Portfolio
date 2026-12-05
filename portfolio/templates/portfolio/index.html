@@ -261,14 +261,8 @@
 <section class="run-band" id="run-band" aria-label="Backend engineering marquee">
     <div class="run-band__mark" aria-hidden="true">
         <div class="run-band__mark-track">
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
-            <span>BUILT WITH PYTHON</span>
+            {% for _ in "123456789012" %}<span>BUILT WITH PYTHON</span>{% endfor %}
+            {% for _ in "123456789012" %}<span>BUILT WITH PYTHON</span>{% endfor %}
         </div>
     </div>
 </section>
