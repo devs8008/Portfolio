@@ -74,6 +74,8 @@ class PortfolioTests(TestCase):
         self.assertIn("https://www.googletagmanager.com/gtm.js?id=GTM-T9RJKSQP", html)
         self.assertIn('id="term-form"', html)
         self.assertIn('id="term-input"', html)
+        self.assertIn('id="run-band"', html)
+        self.assertIn("Built with Python", html)
         self.assertNotIn('id="contact-form"', html)
         self.assertNotIn("Download Resume", html)
 
