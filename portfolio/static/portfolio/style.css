@@ -924,26 +924,26 @@
   background: var(--color-banner);
   color: var(--color-ink);
   border-top: var(--rule-hair) solid var(--color-rule);
-  padding-block: var(--space-md);
+  padding-block: var(--space-3xs);
 }
 
 .run-band__mark {
   position: relative;
   z-index: var(--z-raised);
   overflow: hidden;
-  padding-block: var(--space-xs);
+  padding-block: 0;
 }
 
 .run-band__mark-track {
   display: flex;
   width: max-content;
-  gap: var(--space-2xl);
-  padding-right: var(--space-2xl);
+  gap: var(--space-xl);
+  padding-right: var(--space-xl);
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  font-size: var(--text-md);
   font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  letter-spacing: 0.02em;
   color: var(--color-ink);
   white-space: nowrap;
   animation: run-marquee 24s linear infinite;
