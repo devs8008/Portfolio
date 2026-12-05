@@ -1,10 +1,10 @@
 /* Hallmark · shape: Editorial Ledger · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "A deep charcoal engineering ledger pairing editorial grotesk typography and electric blue signals with an interactive Python console." · vibe: "technical, editorial, minimalist, disciplined charcoal, electric blue"
- * paper: oklch(14% 0.008 255) · accent: oklch(72% 0.14 242) · display: Rethink Sans · body: IBM Plex Sans · hero: asymmetric split with building-systems headline left and interactive Python console right · nav: sticky hairline bar with wordmark and responsive menu · footer: three-part mast with links and tabular visit counts · imagery: project screenshot slots and live frames · signature: live Python print console alongside structured backend project ledgers
+ * paper: oklch(14% 0.008 255) · accent: oklch(72% 0.14 242) · display: Rethink Sans · body: IBM Plex Sans · hero: asymmetric split with building-systems headline left and interactive Python console right · nav: sticky hairline bar with wordmark and responsive menu · footer: three-part mast with links and tabular visit counts · imagery: project screenshot slots and live frames · signature: live Python print console alongside structured backend project ledgers · surface-posture: closing banner band uses --color-banner surface
  * axes: dark/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: S, generic dark developer cards risked blending in; replaced cards with architectural two-column project ledgers, structured skill taxonomy, and an un-chromed Python console */
 /* Hallmark · waive 47b · one console frame with live Python print execution · the hero console preserves the site's interactive Python print feature without fake OS chrome */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261205");
+@import url("./base.css?v=20261205");
 
 .skip-link {
   position: absolute;
@@ -921,10 +921,10 @@
 .run-band {
   position: relative;
   overflow: hidden;
-  background: var(--color-paper-3);
+  background: var(--color-banner);
   color: var(--color-ink);
   border-top: var(--rule-hair) solid var(--color-rule);
-  padding-block: var(--space-xl);
+  padding-top: var(--space-md);
 }
 
 .run-band__grid {
@@ -932,8 +932,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--color-rule) 45%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--color-rule) 45%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, var(--color-banner-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-banner-line) 1px, transparent 1px);
   background-size: var(--space-xl) var(--space-xl);
 }
 
@@ -942,25 +942,25 @@
   z-index: var(--z-raised);
   display: flex;
   justify-content: flex-end;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xs);
 }
 
 .run-band__toggle {
   min-height: 44px;
   padding: 0 var(--space-md);
-  background: var(--color-paper-2);
-  color: var(--color-muted);
-  border: var(--rule-hair) solid var(--color-rule-2);
+  background: color-mix(in oklch, var(--color-paper) 22%, transparent);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-banner-line);
   border-radius: var(--radius-pill);
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
   cursor: pointer;
-  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
 .run-band__toggle:hover {
-  color: var(--color-ink);
-  border-color: var(--color-accent);
+  background: color-mix(in oklch, var(--color-paper) 38%, transparent);
+  border-color: var(--color-ink);
 }
 
 .run-band__toggle:active {
@@ -977,7 +977,7 @@
   position: relative;
   z-index: var(--z-raised);
   overflow: hidden;
-  padding-block: var(--space-md);
+  padding-block: var(--space-md) var(--space-lg);
 }
 
 .run-band__mark-track {
@@ -986,29 +986,27 @@
   gap: var(--space-2xl);
   padding-right: var(--space-2xl);
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.94;
   letter-spacing: var(--tracking-display);
-  color: color-mix(in oklch, var(--color-ink) 90%, transparent);
+  color: var(--color-ink);
   white-space: nowrap;
-  animation: run-marquee 32s linear infinite;
+  animation: run-marquee 26s linear infinite;
 }
 
 .run-band__stats {
   position: relative;
   z-index: var(--z-raised);
   overflow: hidden;
-  margin-top: var(--space-xl);
-  background: color-mix(in oklch, var(--color-paper-2) 88%, transparent);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: color-mix(in oklch, var(--color-paper) 16%, transparent);
+  border-top: var(--rule-hair) solid var(--color-banner-line);
 }
 
 .run-band__stats-track {
   display: flex;
   width: max-content;
-  animation: run-marquee 28s linear infinite;
+  animation: run-marquee 30s linear infinite;
 }
 
 .run-band__group {
@@ -1025,12 +1023,12 @@
   gap: var(--space-xs);
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  color: var(--color-ink-2);
 }
 
 .run-stat b {
-  font-weight: 500;
-  color: var(--color-accent);
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .run-band:hover .run-band__mark-track,

@@ -43,6 +43,8 @@
   --color-accent-hover: oklch(78% 0.14 242);
   --color-accent-ink: oklch(14% 0.025 250);
   --color-accent-soft: oklch(25% 0.045 245);
+  --color-banner: oklch(53% 0.22 264);
+  --color-banner-line: oklch(94% 0.008 250 / 0.16);
   --color-focus: oklch(78% 0.14 242);
   --color-error: oklch(70% 0.17 25);
   --color-success: oklch(75% 0.14 150);

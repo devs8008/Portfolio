@@ -75,7 +75,7 @@ class PortfolioTests(TestCase):
         self.assertIn('id="term-form"', html)
         self.assertIn('id="term-input"', html)
         self.assertIn('id="run-band"', html)
-        self.assertIn("Built with Python", html)
+        self.assertIn("BUILT WITH PYTHON", html)
         self.assertNotIn('id="contact-form"', html)
         self.assertNotIn("Download Resume", html)
 

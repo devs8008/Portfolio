@@ -173,7 +173,7 @@
         runToggle.addEventListener("click", () => {
             const paused = runBand.classList.toggle("is-paused");
             runToggle.setAttribute("aria-pressed", String(paused));
-            runToggle.textContent = paused ? "Resume ticker" : "Pause ticker";
+            runToggle.textContent = paused ? "Resume" : "Pause";
         });
     }
 
