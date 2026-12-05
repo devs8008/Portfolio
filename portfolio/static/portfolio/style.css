@@ -917,67 +917,21 @@
   color: var(--color-muted);
 }
 
-/* Closing grid + ticker band */
+/* Closing marquee band */
 .run-band {
   position: relative;
   overflow: hidden;
   background: var(--color-banner);
   color: var(--color-ink);
   border-top: var(--rule-hair) solid var(--color-rule);
-  padding-top: var(--space-md);
-}
-
-.run-band__grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--color-banner-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-banner-line) 1px, transparent 1px);
-  background-size: var(--space-xl) var(--space-xl);
-}
-
-.run-band__top {
-  position: relative;
-  z-index: var(--z-raised);
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: var(--space-xs);
-}
-
-.run-band__toggle {
-  min-height: 44px;
-  padding: 0 var(--space-md);
-  background: color-mix(in oklch, var(--color-paper) 22%, transparent);
-  color: var(--color-ink);
-  border: var(--rule-hair) solid var(--color-banner-line);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-outlier);
-  font-size: var(--text-xs);
-  cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-
-.run-band__toggle:hover {
-  background: color-mix(in oklch, var(--color-paper) 38%, transparent);
-  border-color: var(--color-ink);
-}
-
-.run-band__toggle:active {
-  transform: translateY(1px);
-}
-
-.run-band__toggle:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
+  padding-block: var(--space-md);
 }
 
 .run-band__mark {
   position: relative;
   z-index: var(--z-raised);
   overflow: hidden;
-  padding-block: var(--space-md) var(--space-lg);
+  padding-block: var(--space-xs);
 }
 
 .run-band__mark-track {
@@ -986,57 +940,17 @@
   gap: var(--space-2xl);
   padding-right: var(--space-2xl);
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
   font-weight: 700;
-  line-height: 0.94;
+  line-height: 0.96;
   letter-spacing: var(--tracking-display);
   color: var(--color-ink);
   white-space: nowrap;
-  animation: run-marquee 26s linear infinite;
-}
-
-.run-band__stats {
-  position: relative;
-  z-index: var(--z-raised);
-  overflow: hidden;
-  background: color-mix(in oklch, var(--color-paper) 16%, transparent);
-  border-top: var(--rule-hair) solid var(--color-banner-line);
-}
-
-.run-band__stats-track {
-  display: flex;
-  width: max-content;
-  animation: run-marquee 30s linear infinite;
-}
-
-.run-band__group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
-  padding: var(--space-md) var(--space-xl) var(--space-md) 0;
-  white-space: nowrap;
-}
-
-.run-stat {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-xs);
-  font-family: var(--font-outlier);
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.run-stat b {
-  font-weight: 600;
-  color: var(--color-ink);
+  animation: run-marquee 24s linear infinite;
 }
 
 .run-band:hover .run-band__mark-track,
-.run-band:hover .run-band__stats-track,
-.run-band:focus-within .run-band__mark-track,
-.run-band:focus-within .run-band__stats-track,
-.run-band.is-paused .run-band__mark-track,
-.run-band.is-paused .run-band__stats-track {
+.run-band:focus-within .run-band__mark-track {
   animation-play-state: paused;
 }
 
@@ -1050,25 +964,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .run-band__mark-track,
-  .run-band__stats-track {
+  .run-band__mark-track {
     animation: none;
     transform: none;
-  }
-
-  .run-band__stats-track {
-    width: auto;
-  }
-
-  .run-band__group {
-    flex-wrap: wrap;
-    white-space: normal;
-    gap: var(--space-sm) var(--space-lg);
-    padding: var(--space-md);
-  }
-
-  .run-band__group[aria-hidden="true"] {
-    display: none;
   }
 }
 

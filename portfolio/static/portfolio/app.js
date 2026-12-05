@@ -166,18 +166,7 @@
         });
     }
 
-    // 3. Closing ticker pause toggle
-    const runBand = document.getElementById("run-band");
-    const runToggle = document.getElementById("run-ticker-toggle");
-    if (runBand && runToggle) {
-        runToggle.addEventListener("click", () => {
-            const paused = runBand.classList.toggle("is-paused");
-            runToggle.setAttribute("aria-pressed", String(paused));
-            runToggle.textContent = paused ? "Resume" : "Pause";
-        });
-    }
-
-    // 4. Subtle section/card reveal
+    // 3. Subtle section/card reveal
     const revealEls = document.querySelectorAll("[data-reveal]");
     if (revealEls.length && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
